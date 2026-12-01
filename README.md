@@ -26,7 +26,7 @@ mark the owner of each file; the same information is in the `Contribution:` line
 
 **Results (from [`eval/results`](eval/results))**: LLM command parser 100 % on 64 test utterances vs 56 % for a keyword
 baseline; language-directed object approach 9/14 successful with no contacts (mean final gap 0.23 m); 22 offline unit
-tests; 20-trial end-to-end evaluation. 📄 [Report (PDF)](docs/report.pdf) · 🎬 [Demo video](../../releases)
+tests; 20-trial end-to-end evaluation. 📄 [Report (PDF)](docs/report.pdf) · 🎬 [Demo video](docs/media/demo.mp4)
 
 ---
 
