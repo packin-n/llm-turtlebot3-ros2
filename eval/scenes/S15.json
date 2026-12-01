@@ -1,0 +1,36 @@
+{
+  "id": "S15",
+  "pose_requested": [
+    -0.2,
+    2.2,
+    0.5
+  ],
+  "pose_actual": [
+    -0.2,
+    2.2,
+    0.5
+  ],
+  "room": 5,
+  "visible": [
+    {
+      "name": "desk",
+      "label": "white desk",
+      "distance": 1.65,
+      "bearing_deg": 26.2
+    },
+    {
+      "name": "bookshelf",
+      "label": "bookshelf",
+      "distance": 1.42,
+      "bearing_deg": -24.6
+    }
+  ],
+  "question": "What kind of room is this?",
+  "vqa_expect": [
+    "study",
+    "office",
+    "desk",
+    "book"
+  ],
+  "checked_manually": false
+}

@@ -1,0 +1,5 @@
+# The code runs on Linux (ROS 2 / WSL): keep LF line endings, even when checked out on Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pgm binary

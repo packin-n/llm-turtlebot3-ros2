@@ -1,0 +1,21 @@
+# Room waypoint table (Task 2.ii, Chen ZiHan).
+# Goal poses are given in the WORLD frame (Gazebo coordinates) and converted
+# to the map frame by navigator.py using map_origin_in_world.
+#
+# map_origin_in_world: where the SLAM map frame lies in the world.  Cartographer
+# puts the map origin at the robot pose where mapping started, so if you map
+# after launching five_rooms.launch.py with the default spawn (-2, -2, 0),
+# keep (-2.0, -2.0, 0.0).  The generated reference map uses the same origin.
+#
+# To verify/adjust a goal: run Nav2, drive or send the robot into the room,
+# then `ros2 run hri_robot record_pose` prints the pose in world coordinates.
+map_origin_in_world: [-2.0, -2.0, 0.0]
+initial_pose_world: [-2.0, -2.0, 0.0]     # spawn pose -> AMCL initial pose
+initial_room: 1
+
+rooms:
+  1: {name: "living room", aliases: ["lounge", "sitting room"],      x: -2.0, y: -2.0, yaw: -2.8}
+  2: {name: "kitchen",     aliases: [],                               x:  3.0, y: -2.3, yaw: -0.4}
+  3: {name: "dining room", aliases: ["dining area"],                  x:  3.0, y:  0.8, yaw:  1.2}
+  4: {name: "bedroom",     aliases: ["sleeping room"],                x: -3.0, y:  1.6, yaw:  2.0}
+  5: {name: "study",       aliases: ["office", "study room", "library"], x: -0.2, y:  2.2, yaw:  0.5}

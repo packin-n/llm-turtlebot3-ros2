@@ -1,0 +1,45 @@
+# Robot interface, capability and safety parameters.
+use_sim_time: true
+topics:
+  image: /camera/image_raw
+  camera_info: /camera/camera_info
+  scan: /scan
+  odom: /odom
+  cmd_vel: /cmd_vel
+cmd_vel_stamped: auto          # auto-detect Twist (Humble) / TwistStamped (Jazzy)
+camera_hfov: 1.085595          # waffle_pi camera (overridden by camera_info when available)
+max_linear: 0.20               # m/s
+max_angular: 0.8               # rad/s
+emergency_stop_range: 0.30     # m, lidar front sector -> forward motion blocked (safety layer)
+emergency_half_width_deg: 30
+nav_timeout_s: 180
+history_turns: 8               # dialogue turns sent to the parser
+
+describe_on_arrival_always: false   # true: always describe after goto_room
+arrival_look_around: true           # rotate 360 deg when describing on arrival
+
+describe:                      # Task 3 (both)
+  scan_angles_deg: [0, 60, 120, 180, 240, 300]
+  max_tokens: 400
+  cache_move_tolerance_m: 0.25
+  cache_yaw_tolerance_deg: 15
+
+approach:                      # Task 4 (Qiu Yuxin)
+  stop_range: 0.40             # m, lidar range to the target at which the robot stops
+  search_step_deg: 45          # camera HFOV is 62 deg -> overlapping search views
+  align_tolerance_deg: 4
+  max_step: 0.7                # m driven between two VLM queries
+  speed: 0.15
+  close_box_height: 0.6        # box height / image height that also counts as "close"
+  near_range: 1.1
+  min_sector_deg: 3
+  max_iterations: 30
+  timeout_s: 240
+  camera_height: 0.1
+  lost_retries: 1
+  final_creep: 0.3             # m, step size while only the image says "close"
+  min_step: 0.08
+  max_detours: 2                # side-step attempts when furniture blocks the path
+  detour_angle_deg: 35
+  detour_step: 0.3
+  robot_half_width: 0.16       # waffle_pi is 0.306 m wide

@@ -1,0 +1,33 @@
+{
+  "id": "S13",
+  "pose_requested": [
+    -3.5,
+    0.8,
+    1.3
+  ],
+  "pose_actual": [
+    -3.5,
+    0.8,
+    1.3
+  ],
+  "room": 4,
+  "visible": [
+    {
+      "name": "bed",
+      "label": "bed",
+      "distance": 2.58,
+      "bearing_deg": 24.4
+    },
+    {
+      "name": "bedside_table",
+      "label": "bedside table",
+      "distance": 2.94,
+      "bearing_deg": -2.3
+    }
+  ],
+  "question": "What furniture can you see?",
+  "vqa_expect": [
+    "bed"
+  ],
+  "checked_manually": false
+}

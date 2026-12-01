@@ -1,0 +1,41 @@
+{
+  "id": "S14",
+  "pose_requested": [
+    -0.2,
+    -2.7,
+    0.0
+  ],
+  "pose_actual": [
+    -0.2,
+    -2.7,
+    0.0
+  ],
+  "room": 1,
+  "visible": [
+    {
+      "name": "kitchen_counter",
+      "label": "kitchen counter",
+      "distance": 3.32,
+      "bearing_deg": -15.7
+    },
+    {
+      "name": "fridge",
+      "label": "fridge",
+      "distance": 4.82,
+      "bearing_deg": -9.6
+    },
+    {
+      "name": "traffic_cone",
+      "label": "orange traffic cone",
+      "distance": 4.62,
+      "bearing_deg": 5.0
+    }
+  ],
+  "question": "What can you see through the doorway?",
+  "vqa_expect": [
+    "cone",
+    "counter",
+    "cabinet"
+  ],
+  "checked_manually": false
+}

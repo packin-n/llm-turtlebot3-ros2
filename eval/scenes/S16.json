@@ -1,0 +1,27 @@
+{
+  "id": "S16",
+  "pose_requested": [
+    0.3,
+    2.6,
+    -2.4
+  ],
+  "pose_actual": [
+    0.3,
+    2.6,
+    -2.4
+  ],
+  "room": 5,
+  "visible": [
+    {
+      "name": "floor_lamp",
+      "label": "yellow floor lamp",
+      "distance": 1.52,
+      "bearing_deg": -1.5
+    }
+  ],
+  "question": "What colour is the lamp?",
+  "vqa_expect": [
+    "yellow"
+  ],
+  "checked_manually": false
+}

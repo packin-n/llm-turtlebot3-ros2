@@ -1,0 +1,16 @@
+id,target,object,visible_at_start,initially_detected,queries,grounding_answers,grounding_correct,grounding_first_ok,controller_success,reason,searched_deg,final_centre_m,final_gap_m,lidar_final_m,min_lidar_m,contact,success,duration_s,vlm_latency_s,cost_usd
+A01,blue mug,blue_mug,True,True,11,1,1,True,False,not found after a full turn,360.0,1.0,0.6,1.73,0.926,False,False,58.7,23.74,0.00014385
+A02,red ball,red_ball,False,False,5,4,1,True,True,reached,45.0,0.48,0.35,0.4,0.365,False,True,48.6,14.02,8.231000000000002e-05
+A03,cup,blue_mug,False,False,9,4,0,False,True,close (target left the camera view),180.0,0.32,0.0,0.99,0.415,False,True,58.0,19.82,0.00013117
+A04,wooden chair,chair,True,True,3,3,3,True,True,reached,0.0,1.28,0.98,1.15,0.554,False,False,20.9,9.22,5.326e-05
+A05,ball on the floor,red_ball,True,True,5,4,4,True,True,reached,0.0,0.48,0.35,0.4,0.393,False,True,45.9,13.38,8.143999999999999e-05
+A06,cardboard box,cardboard_box,False,False,10,5,0,False,True,close (target left the camera view),135.0,2.9,2.57,0.41,0.394,False,False,69.8,38.17,0.00015279
+A07,sofa,sofa,True,True,3,3,3,True,True,reached,0.0,1.9,1.0,1.15,0.31,False,False,14.5,6.73,5.122e-05
+A08,traffic cone,traffic_cone,True,True,2,2,2,True,True,reached,0.0,0.49,0.29,0.4,0.389,False,True,16.5,4.47,3.477000000000001e-05
+A09,trash bin,trash_bin,True,True,3,2,2,True,True,close (target left the camera view),0.0,0.47,0.25,0.4,0.386,False,True,21.3,7.81,4.728000000000001e-05
+A10,potted plant,potted_plant,False,False,8,3,0,False,True,reached,225.0,1.19,0.89,1.09,1.082,False,False,42.1,15.0,0.00011488
+A11,bed,bed,True,True,5,4,4,True,True,close (target left the camera view),0.0,1.19,0.14,0.38,0.363,False,True,45.3,20.38,8.007999999999999e-05
+A12,coffee table,table,False,False,8,5,0,False,True,reached,135.0,0.64,0.19,1.01,0.391,False,True,51.4,16.62,0.00012296
+A13,desk,desk,True,True,2,1,1,True,True,close (target left the camera view),0.0,0.7,0.05,0.91,0.481,False,True,25.0,5.46,2.925e-05
+A14,floor lamp,floor_lamp,False,False,7,2,0,False,True,reached,225.0,0.46,0.28,0.39,0.394,False,True,36.9,13.07,9.719000000000001e-05
+A15,bookshelf,bookshelf,True,False,9,0,0,,False,not found after a full turn,360.0,1.09,0.59,1.29,0.516,False,False,46.3,20.45,0.00011324000000000001

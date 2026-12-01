@@ -1,0 +1,27 @@
+{
+  "id": "S05",
+  "pose_requested": [
+    3.0,
+    -2.0,
+    2.6
+  ],
+  "pose_actual": [
+    3.0,
+    -2.0,
+    2.6
+  ],
+  "room": 2,
+  "visible": [
+    {
+      "name": "trash_bin",
+      "label": "trash bin",
+      "distance": 1.17,
+      "bearing_deg": 0.1
+    }
+  ],
+  "question": "Is there a bin for rubbish?",
+  "vqa_expect": [
+    true
+  ],
+  "checked_manually": false
+}

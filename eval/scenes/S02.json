@@ -1,0 +1,29 @@
+{
+  "id": "S02",
+  "pose_requested": [
+    -1.5,
+    -2.5,
+    -1.2
+  ],
+  "pose_actual": [
+    -1.5,
+    -2.5,
+    -1.2
+  ],
+  "room": 1,
+  "visible": [
+    {
+      "name": "cardboard_box",
+      "label": "cardboard box",
+      "distance": 1.16,
+      "bearing_deg": 4.2
+    }
+  ],
+  "question": "What is on the floor?",
+  "vqa_expect": [
+    "box",
+    "cardboard",
+    "carton"
+  ],
+  "checked_manually": false
+}

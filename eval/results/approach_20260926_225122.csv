@@ -1,0 +1,16 @@
+id,target,object,visible_at_start,initially_detected,queries,grounding_answers,grounding_correct,grounding_first_ok,controller_success,reason,searched_deg,final_centre_m,final_gap_m,lidar_final_m,min_lidar_m,contact,success,duration_s,vlm_latency_s,cost_usd
+A01,blue mug,blue_mug,True,False,2,1,0,False,True,reached,45.0,1.71,1.31,2.1,1.384,False,False,18.9,15.31,0.00010147
+A02,red ball,red_ball,False,True,1,1,0,False,True,reached,0.0,2.97,2.84,1.77,1.392,False,False,5.8,5.34,3.975e-05
+A03,cup,blue_mug,False,False,4,1,0,False,True,reached,135.0,1.71,1.31,2.0,1.325,False,False,37.6,28.16,0.00018943
+A04,wooden chair,chair,True,False,4,1,0,False,True,close (target left the camera view),90.0,1.8,1.5,0.38,0.288,False,False,47.4,31.93,0.00018838
+A05,ball on the floor,red_ball,True,False,5,1,0,False,True,reached,180.0,3.03,2.9,1.41,0.873,False,False,62.4,49.88,0.00024974999999999997
+A06,cardboard box,cardboard_box,False,False,7,2,0,False,True,reached,225.0,1.88,1.55,1.65,1.434,False,False,72.4,51.0,0.00034468
+A07,sofa,sofa,True,False,8,2,0,False,True,reached,225.0,2.55,1.65,0.5,0.26,False,False,83.0,61.53,0.00039797000000000004
+A08,traffic cone,traffic_cone,True,False,8,3,0,False,True,close (target left the camera view),180.0,2.19,1.99,0.39,0.379,False,False,85.6,58.44,0.00037793
+A09,trash bin,trash_bin,True,False,4,1,0,False,True,reached,135.0,1.26,1.04,1.57,0.62,False,False,36.4,26.96,0.00019852000000000002
+A10,potted plant,potted_plant,False,False,2,1,0,False,True,reached,45.0,1.81,1.51,1.98,1.252,False,False,17.9,14.51,9.061e-05
+A11,bed,bed,True,False,8,1,0,False,True,close (target left the camera view),270.0,3.08,2.03,0.38,0.378,False,False,94.8,65.73,0.00039940000000000006
+A12,coffee table,table,False,False,6,1,0,False,True,reached,225.0,2.01,1.56,1.8,1.311,False,False,61.3,45.76,0.00029778
+A13,desk,desk,True,False,3,1,0,False,True,reached,90.0,1.65,1.0,1.78,0.767,False,False,28.0,21.42,0.00015218000000000002
+A14,floor lamp,floor_lamp,False,False,3,1,0,False,True,reached,90.0,0.88,0.7,1.8,0.768,False,True,28.2,21.72,0.00014798
+A15,bookshelf,bookshelf,True,False,7,1,0,False,True,close (target left the camera view),225.0,1.79,1.29,0.4,0.394,False,False,83.0,57.45,0.00033493

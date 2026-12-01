@@ -1,0 +1,29 @@
+{
+  "id": "S01",
+  "pose_requested": [
+    -2.0,
+    -2.0,
+    -2.8
+  ],
+  "pose_actual": [
+    -2.0,
+    -2.0,
+    -2.8
+  ],
+  "room": 1,
+  "visible": [
+    {
+      "name": "sofa",
+      "label": "sofa",
+      "distance": 2.39,
+      "bearing_deg": -14.8
+    }
+  ],
+  "question": "Is there anything to sit on?",
+  "vqa_expect": [
+    true,
+    "sofa",
+    "couch"
+  ],
+  "checked_manually": false
+}

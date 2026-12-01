@@ -1,0 +1,27 @@
+{
+  "id": "S10",
+  "pose_requested": [
+    -3.0,
+    1.6,
+    2.0
+  ],
+  "pose_actual": [
+    -3.0,
+    1.6,
+    2.0
+  ],
+  "room": 4,
+  "visible": [
+    {
+      "name": "bed",
+      "label": "bed",
+      "distance": 1.97,
+      "bearing_deg": 2.6
+    }
+  ],
+  "question": "Is there a bed in this room?",
+  "vqa_expect": [
+    true
+  ],
+  "checked_manually": false
+}

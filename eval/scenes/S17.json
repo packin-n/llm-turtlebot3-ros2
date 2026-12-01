@@ -1,0 +1,34 @@
+{
+  "id": "S17",
+  "pose_requested": [
+    -2.0,
+    3.0,
+    0.0
+  ],
+  "pose_actual": [
+    -2.0,
+    3.0,
+    0.0
+  ],
+  "room": 4,
+  "visible": [
+    {
+      "name": "desk",
+      "label": "white desk",
+      "distance": 2.8,
+      "bearing_deg": 11.3
+    },
+    {
+      "name": "bookshelf",
+      "label": "bookshelf",
+      "distance": 3.3,
+      "bearing_deg": -12.3
+    }
+  ],
+  "question": "What can you see through the doorway?",
+  "vqa_expect": [
+    "desk",
+    "table"
+  ],
+  "checked_manually": false
+}

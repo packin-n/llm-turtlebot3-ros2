@@ -1,0 +1,22 @@
+{
+  "id": "S12",
+  "pose_requested": [
+    0.5,
+    -2.0,
+    -1.57
+  ],
+  "pose_actual": [
+    0.5,
+    -2.0,
+    -1.57
+  ],
+  "room": 1,
+  "visible": [],
+  "question": "Is there any object in front of you?",
+  "vqa_expect": [
+    "no",
+    "nothing",
+    "only"
+  ],
+  "checked_manually": false
+}

@@ -1,0 +1,16 @@
+id,target,object,visible_at_start,initially_detected,queries,grounding_answers,grounding_correct,grounding_first_ok,controller_success,reason,searched_deg,final_centre_m,final_gap_m,lidar_final_m,min_lidar_m,contact,success,duration_s,vlm_latency_s,cost_usd
+A01,blue mug,blue_mug,True,True,12,2,2,True,False,not found after a full turn,360.0,0.93,0.53,1.71,0.852,False,False,65.0,29.21,0.0
+A02,red ball,red_ball,False,False,6,5,0,False,True,reached,45.0,0.5,0.37,0.41,0.376,False,True,50.5,16.41,0.0
+A03,cup,blue_mug,False,False,9,4,0,False,True,close (target left the camera view),180.0,0.57,0.17,0.55,0.203,False,True,109.4,68.2,0.0
+A04,wooden chair,chair,True,True,3,3,3,True,True,reached,0.0,1.27,0.97,1.16,0.558,False,False,18.6,7.54,0.0
+A05,ball on the floor,red_ball,True,True,4,4,4,True,True,reached,0.0,0.48,0.35,0.41,0.399,False,True,43.9,13.08,0.0
+A06,cardboard box,cardboard_box,False,False,11,5,0,False,True,reached,135.0,2.94,2.61,0.4,0.39,False,False,58.7,28.36,0.0
+A07,sofa,sofa,True,True,3,2,2,True,True,close (target left the camera view),0.0,1.21,0.31,0.51,0.31,False,True,25.9,7.92,0.0
+A08,traffic cone,traffic_cone,True,True,4,4,4,True,True,reached,0.0,0.51,0.31,0.41,0.389,False,True,22.2,9.02,0.0
+A09,trash bin,trash_bin,True,True,3,3,3,True,True,reached,0.0,0.48,0.26,0.4,0.387,False,True,22.6,9.09,0.0
+A10,potted plant,potted_plant,False,False,9,0,0,,False,not found after a full turn,360.0,1.81,1.51,1.82,1.147,False,False,46.7,21.88,0.0
+A11,bed,bed,True,True,4,3,3,True,True,close (target left the camera view),0.0,1.19,0.14,0.42,0.374,False,True,29.8,8.89,0.0
+A12,coffee table,table,False,False,9,5,0,False,True,reached,135.0,0.81,0.36,1.01,0.378,False,True,56.5,24.58,0.0
+A13,desk,desk,True,True,3,2,2,True,True,close (target left the camera view),0.0,0.36,0.0,0.89,0.377,False,True,31.7,8.6,0.0
+A14,floor lamp,floor_lamp,False,False,7,2,0,False,True,reached,225.0,0.45,0.27,0.4,0.383,False,True,43.4,21.49,0.0
+A15,bookshelf,bookshelf,True,True,2,1,1,True,True,close (target left the camera view),0.0,0.6,0.1,0.41,0.396,False,True,14.0,5.06,0.0

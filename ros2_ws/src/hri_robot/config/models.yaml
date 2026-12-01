@@ -1,0 +1,103 @@
+# LLM / VLM model profiles (Task 3.iii comparison) - keys come from env vars only.
+# Select per role on the command line, e.g.
+#   ros2 run hri_robot dialogue_manager --parser qwen_flash --vlm gemma4 --grounder qwen_flash
+defaults:
+  parser: qwen_flash
+  vlm: qwen_flash
+  grounder: qwen_flash
+
+profiles:
+  openai:
+    grounding_style: generic
+    parser:   {provider: openai, model: gpt-5-mini, reasoning_effort: minimal}
+    vlm:      {provider: openai, model: gpt-5-mini, reasoning_effort: minimal, image_detail: low}
+    grounder: {provider: openai, model: gpt-5-mini, reasoning_effort: minimal, image_detail: high}
+  openai_nano:
+    grounding_style: generic
+    parser:   {provider: openai, model: gpt-5-nano, reasoning_effort: minimal}
+    vlm:      {provider: openai, model: gpt-5-nano, reasoning_effort: minimal, image_detail: low}
+    grounder: {provider: openai, model: gpt-5-nano, reasoning_effort: minimal, image_detail: high}
+  gemini:
+    grounding_style: gemini
+    # timeout/max_retries keep a stalled (overloaded) model from blocking the turn;
+    # on failure the next profile in `fallback` is tried (that is the retry).
+    parser:   {provider: gemini, model: gemini-3.6-flash, thinking_budget: 0, timeout: 10, max_retries: 0,
+               fallback: [gemini_lite, qwen_free]}
+    vlm:      {provider: gemini, model: gemini-3.6-flash, thinking_budget: 0, media_resolution: medium,
+               timeout: 30, max_retries: 1, fallback: [gemini_lite]}
+    grounder: {provider: gemini, model: gemini-3.6-flash, thinking_budget: 0, media_resolution: high}
+  gemini_lite:
+    grounding_style: gemini
+    parser:   {provider: gemini, model: gemini-3.5-flash-lite, thinking_budget: null, timeout: 10, max_retries: 0}
+    vlm:      {provider: gemini, model: gemini-3.5-flash-lite, thinking_budget: null, media_resolution: medium}
+    grounder: {provider: gemini, model: gemini-3.5-flash-lite, thinking_budget: null, media_resolution: high}
+  # optional extra services (OpenAI-compatible)
+  qwen_free:          # Qwen3.8 27B via OpenRouter, free tier; text + images -> usable for every role
+    grounding_style: qwen
+    parser:   {provider: openai_compat, model: "qwen/qwen3.8-27b:free", json_mode: false,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    vlm:      {provider: openai_compat, model: "qwen/qwen3.8-27b:free", json_mode: false, timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    grounder: {provider: openai_compat, model: "qwen/qwen3.8-27b:free", json_mode: false, timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  qwen_flash:         # Qwen3.7 Flash via OpenRouter (paid, cheap); text + images -> every role;
+                      # reasoning off, otherwise the thinking trace eats the token budget
+    grounding_style: qwen
+    parser:   {provider: openai_compat, model: "qwen/qwen3.7-flash", json_mode: false, reasoning_effort: none,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    vlm:      {provider: openai_compat, model: "qwen/qwen3.7-flash", json_mode: false, reasoning_effort: none, timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    grounder: {provider: openai_compat, model: "qwen/qwen3.7-flash", json_mode: false, reasoning_effort: none, timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  deepseek:           # via OpenRouter, free tier; text only -> parser role only (keep vlm/grounder on gemini)
+    parser:   {provider: openai_compat, model: "deepseek/deepseek-v4-flash-0731:free",
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  deepseek_flash:     # DeepSeek V4 Flash via OpenRouter (paid, cheap); text only -> parser role only
+    parser:   {provider: openai_compat, model: "deepseek/deepseek-v4-flash",
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  gemma4:             # Gemma 4 26B-A4B via OpenRouter (paid, price close to DeepSeek V4 Flash); text + images
+    grounding_style: generic
+    parser:   {provider: openai_compat, model: "google/gemma-4-26b-a4b-it",
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    vlm:      {provider: openai_compat, model: "google/gemma-4-26b-a4b-it", timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    grounder: {provider: openai_compat, model: "google/gemma-4-26b-a4b-it", timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  mistral_small:      # Mistral Small 3.2 24B via OpenRouter (paid, price close to DeepSeek V4 Flash); text + images
+    grounding_style: generic
+    parser:   {provider: openai_compat, model: "mistralai/mistral-small-3.2-24b-instruct",
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    vlm:      {provider: openai_compat, model: "mistralai/mistral-small-3.2-24b-instruct", timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+    grounder: {provider: openai_compat, model: "mistralai/mistral-small-3.2-24b-instruct", timeout: 120,
+               api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  qwen:
+    grounding_style: qwen
+    parser:   {provider: openai_compat, model: qwen-plus, api_key_env: DASHSCOPE_API_KEY,
+               base_url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"}
+    vlm:      {provider: openai_compat, model: qwen3-vl-flash, api_key_env: DASHSCOPE_API_KEY,
+               base_url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"}
+    grounder: {provider: openai_compat, model: qwen3-vl-flash, api_key_env: DASHSCOPE_API_KEY,
+               base_url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"}
+  ollama:
+    grounding_style: generic
+    parser:   {provider: openai_compat, model: "qwen2.5:3b", base_url: "http://localhost:11434/v1"}
+    vlm:      {provider: openai_compat, model: "qwen2.5vl:3b", base_url: "http://localhost:11434/v1", timeout: 180}
+    grounder: {provider: openai_compat, model: "qwen2.5vl:3b", base_url: "http://localhost:11434/v1", timeout: 180}
+
+# USD per 1M tokens (input, output).  List prices - verify on the providers'
+# pricing pages before reporting costs.  Free-tier calls cost $0 in practice.
+pricing:
+  gpt-5-mini: [0.25, 2.00]
+  gpt-5-nano: [0.05, 0.40]
+  gpt-4o-mini: [0.15, 0.60]
+  gemini-2.5-flash: [0.30, 2.50]
+  gemini-2.5-flash-lite: [0.10, 0.40]
+  qwen-plus: [0.40, 1.20]        # unverified: check Alibaba Cloud pricing
+  qwen3-vl-flash: [0.05, 0.40]   # unverified: check Alibaba Cloud pricing
+  "deepseek/deepseek-v4-flash-0731:free": [0.0, 0.0]
+  "qwen/qwen3.8-27b:free": [0.0, 0.0]
+  "qwen/qwen3.7-flash": [0.03, 0.13]   # OpenRouter list price, 2026-09-26
+  "deepseek/deepseek-v4-flash": [0.047, 0.094]   # OpenRouter list price, 2026-09-26
+  "google/gemma-4-26b-a4b-it": [0.0675, 0.225]   # OpenRouter list price, 2026-09-26
+  "mistralai/mistral-small-3.2-24b-instruct": [0.094, 0.25]   # OpenRouter list price, 2026-09-26

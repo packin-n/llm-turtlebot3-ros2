@@ -1,0 +1,41 @@
+{
+  "id": "S09",
+  "pose_requested": [
+    2.2,
+    1.0,
+    0.9
+  ],
+  "pose_actual": [
+    2.2,
+    1.0,
+    0.9
+  ],
+  "room": 3,
+  "visible": [
+    {
+      "name": "table",
+      "label": "coffee table",
+      "distance": 2.33,
+      "bearing_deg": -8.3
+    },
+    {
+      "name": "blue_mug",
+      "label": "blue mug",
+      "distance": 2.01,
+      "bearing_deg": -8.2
+    },
+    {
+      "name": "chair",
+      "label": "wooden chair",
+      "distance": 1.88,
+      "bearing_deg": 13.2
+    }
+  ],
+  "question": "How many chairs are there?",
+  "vqa_expect": [
+    "one",
+    "1",
+    "single"
+  ],
+  "checked_manually": false
+}

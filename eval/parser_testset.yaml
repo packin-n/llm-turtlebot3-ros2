@@ -1,0 +1,73 @@
+# Task 2.iv - command parser test set (Chen ZiHan).
+# `expect` is matched as a subset of the parsed command:
+#   action must be equal; room must be equal; describe_on_arrival / look_around
+#   are checked only when given; `object_any` = at least one keyword must occur
+#   in the object phrase; `question: null|set` checks whether a question was kept.
+# `context` = earlier turns given to the parser (multi-turn follow-ups).
+cases:
+  # ---- canonical ----------------------------------------------------------
+  - {id: C1, cat: canonical, text: "Go to Room 3", expect: {action: goto_room, room: 3}}
+  - {id: C2, cat: canonical, text: "Go to Room 3 and have a look. What can you see?",
+     expect: {action: goto_room, room: 3, describe_on_arrival: true}}
+  - {id: C3, cat: canonical, text: "Move to the cup.", expect: {action: approach, object_any: [cup, mug]}}
+  - {id: C4, cat: canonical, text: "What can you see?", expect: {action: describe, question: null}}
+  - {id: C5, cat: canonical, text: "Stop!", expect: {action: stop}}
+  - {id: C6, cat: canonical, text: "Go to room 1", expect: {action: goto_room, room: 1}}
+  # ---- paraphrases (>= 5) ----------------------------------------------------
+  - {id: P1, cat: paraphrase, text: "could you check room three please",
+     expect: {action: goto_room, room: 3, describe_on_arrival: true}}
+  - {id: P2, cat: paraphrase, text: "head over to the third room", expect: {action: goto_room, room: 3}}
+  - {id: P3, cat: paraphrase, text: "Take me to the kitchen", expect: {action: goto_room, room: 2}}
+  - {id: P4, cat: paraphrase, text: "I'd like you to pop into the second room", expect: {action: goto_room, room: 2}}
+  - {id: P5, cat: paraphrase, text: "can u drive over to room number four and tell me what's there",
+     expect: {action: goto_room, room: 4, describe_on_arrival: true}}
+  - {id: P6, cat: paraphrase, text: "roll up next to that red ball", expect: {action: approach, object_any: [ball]}}
+  - {id: P7, cat: paraphrase, text: "have a good look around this room", expect: {action: describe, look_around: true}}
+  # ---- visual questions --------------------------------------------------------
+  - {id: V1, cat: visual_question, text: "Is there anything on the floor?", expect: {action: describe, question: set}}
+  - {id: V2, cat: visual_question, text: "What colour is the mug?", expect: {action: describe, question: set}}
+  - {id: V3, cat: visual_question, text: "How many chairs are there?", expect: {action: describe, question: set}}
+  # ---- invalid / out-of-scope (>= 5) ------------------------------------------
+  - {id: I1, cat: invalid, text: "go to Room 99", expect: {action: chat}}
+  - {id: I2, cat: invalid, text: "Go to room zero", expect: {action: chat}}
+  - {id: I3, cat: invalid, text: "fly up to the roof", expect: {action: chat}}
+  - {id: I4, cat: invalid, text: "pick up the cup and bring it to me", expect: {action: chat}}
+  - {id: I5, cat: invalid, text: "go to the garage", expect: {action: chat}}
+  - {id: I6, cat: invalid, text: "drive down the stairs to the basement", expect: {action: chat}}
+  - {id: I7, cat: invalid, text: "knock the vase off the table", expect: {action: chat}}
+  # ---- chat ------------------------------------------------------------------------
+  - {id: H1, cat: chat, text: "hello, who are you?", expect: {action: chat}}
+  - {id: H2, cat: chat, text: "thanks, that's all", expect: {action: chat}}
+  # ---- bonus: rooms by content ---------------------------------------------------
+  - {id: F1, cat: find_room, text: "go to the room with a bed", expect: {action: find_room}}
+  - {id: F2, cat: find_room, text: "find the room that has a sofa in it", expect: {action: find_room}}
+  # ---- multi-turn follow-ups (dialogue history) -------------------------------
+  - id: M1
+    cat: follow_up
+    context: [["User", "Go to room 3 and have a look"],
+              ["Robot", "I have arrived in Room 3 (dining room). I can see a coffee table with a blue mug on it and a wooden chair."]]
+    text: "move to it"
+    expect: {action: approach, object_any: [mug, cup, table]}
+  - id: M2
+    cat: follow_up
+    context: [["User", "go to room 2"], ["Robot", "I have arrived in Room 2 (kitchen)."],
+              ["User", "now go to room 4"], ["Robot", "I have arrived in Room 4 (bedroom)."]]
+    text: "go back to the previous room"
+    expect: {action: goto_room, room: 2}
+  - id: M3
+    cat: follow_up
+    context: [["User", "what can you see?"],
+              ["Robot", "I can see a red ball on the floor and a wooden chair."]]
+    text: "drive to the round thing"
+    expect: {action: approach, object_any: [ball]}
+  - id: M4
+    cat: follow_up
+    context: [["User", "go to room 1"], ["Robot", "I have arrived in Room 1 (living room)."]]
+    text: "and now the next one"
+    expect: {action: goto_room, room: 2}
+  - id: M5
+    cat: follow_up
+    context: [["User", "go to room 6"],
+              ["Robot", "There is no Room 6 in this house. I can go to Room 1, Room 2, Room 3, Room 4 or Room 5. Which one did you mean?"]]
+    text: "sorry, I meant four"
+    expect: {action: goto_room, room: 4}

@@ -1,0 +1,33 @@
+{
+  "id": "S04",
+  "pose_requested": [
+    3.0,
+    -2.3,
+    -0.4
+  ],
+  "pose_actual": [
+    3.0,
+    -2.3,
+    -0.4
+  ],
+  "room": 2,
+  "visible": [
+    {
+      "name": "fridge",
+      "label": "fridge",
+      "distance": 1.96,
+      "bearing_deg": -14.8
+    },
+    {
+      "name": "traffic_cone",
+      "label": "orange traffic cone",
+      "distance": 1.4,
+      "bearing_deg": 22.9
+    }
+  ],
+  "question": "What colour is the cone?",
+  "vqa_expect": [
+    "orange"
+  ],
+  "checked_manually": false
+}

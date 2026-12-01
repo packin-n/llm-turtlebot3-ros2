@@ -1,0 +1,27 @@
+{
+  "id": "S11",
+  "pose_requested": [
+    -2.6,
+    1.5,
+    -0.4
+  ],
+  "pose_actual": [
+    -2.6,
+    1.5,
+    -0.4
+  ],
+  "room": 4,
+  "visible": [
+    {
+      "name": "potted_plant",
+      "label": "green potted plant",
+      "distance": 1.45,
+      "bearing_deg": -23.5
+    }
+  ],
+  "question": "Is there a plant?",
+  "vqa_expect": [
+    true
+  ],
+  "checked_manually": false
+}

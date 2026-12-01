@@ -1,0 +1,27 @@
+{
+  "id": "S03",
+  "pose_requested": [
+    -3.4,
+    -1.0,
+    -0.6
+  ],
+  "pose_actual": [
+    -3.4,
+    -1.0,
+    -0.6
+  ],
+  "room": 1,
+  "visible": [
+    {
+      "name": "cardboard_box",
+      "label": "cardboard box",
+      "distance": 3.5,
+      "bearing_deg": -12.4
+    }
+  ],
+  "question": "Is there a box somewhere in front of you?",
+  "vqa_expect": [
+    true
+  ],
+  "checked_manually": false
+}

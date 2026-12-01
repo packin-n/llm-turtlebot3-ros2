@@ -1,0 +1,40 @@
+{
+  "id": "S06",
+  "pose_requested": [
+    3.0,
+    0.8,
+    1.2
+  ],
+  "pose_actual": [
+    3.0,
+    0.8,
+    1.2
+  ],
+  "room": 3,
+  "visible": [
+    {
+      "name": "table",
+      "label": "coffee table",
+      "distance": 2.01,
+      "bearing_deg": -5.3
+    },
+    {
+      "name": "blue_mug",
+      "label": "blue mug",
+      "distance": 1.71,
+      "bearing_deg": -1.4
+    },
+    {
+      "name": "chair",
+      "label": "wooden chair",
+      "distance": 1.9,
+      "bearing_deg": 21.2
+    }
+  ],
+  "question": "What is on the table?",
+  "vqa_expect": [
+    "mug",
+    "cup"
+  ],
+  "checked_manually": false
+}

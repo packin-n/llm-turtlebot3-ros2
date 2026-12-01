@@ -1,0 +1,15 @@
+id,target,object,visible_at_start,initially_detected,queries,grounding_answers,grounding_correct,grounding_first_ok,controller_success,reason,searched_deg,final_centre_m,final_gap_m,lidar_final_m,min_lidar_m,contact,success,duration_s,vlm_latency_s,cost_usd
+A01,blue mug,blue_mug,True,True,5,3,3,True,True,close (target left the camera view),0.0,0.08,0.0,0.73,0.29,False,True,34.6,9.92,0.00017343
+A02,red ball,red_ball,False,False,6,5,3,True,True,reached,45.0,0.48,0.35,0.4,0.368,False,True,48.7,12.95,0.00022419
+A03,cup,blue_mug,False,False,13,3,0,False,False,not found after a full turn,360.0,1.02,0.62,2.48,0.965,False,False,58.4,17.3,0.00041618250000000003
+A04,wooden chair,chair,True,True,3,3,3,True,True,reached,0.0,0.55,0.25,0.41,0.389,False,True,28.8,5.84,0.000111825
+A05,ball on the floor,red_ball,True,True,5,5,5,True,True,reached,0.0,0.48,0.35,0.39,0.387,False,True,42.6,10.41,0.000200115
+A06,cardboard box,cardboard_box,False,False,5,1,0,False,True,close (target left the camera view),135.0,2.84,2.51,0.76,0.679,False,False,33.7,5.66,0.0001521
+A07,sofa,sofa,True,True,1,1,1,True,True,reached,0.0,2.29,1.39,1.51,0.298,False,False,8.3,7.83,4.12425e-05
+A08,traffic cone,traffic_cone,True,True,3,3,3,True,True,reached,0.0,0.5,0.3,0.4,0.395,False,True,18.7,4.97,0.000111465
+A09,trash bin,trash_bin,True,True,3,3,3,True,True,reached,0.0,0.48,0.26,0.4,0.395,False,True,22.3,7.54,0.00011614500000000001
+A10,potted plant,potted_plant,False,False,8,3,0,False,True,reached,225.0,1.2,0.9,1.1,1.092,False,False,44.6,16.92,0.000273285
+A11,bed,bed,True,True,4,3,3,True,True,close (target left the camera view),0.0,1.19,0.14,0.39,0.365,False,True,32.2,9.23,0.000151965
+A12,coffee table,table,False,False,8,5,0,False,True,reached,135.0,0.65,0.2,1.01,0.4,False,True,51.2,17.66,0.00028516500000000004
+A14,floor lamp,floor_lamp,False,False,7,2,0,False,True,reached,225.0,0.36,0.18,0.41,0.392,False,True,37.9,14.26,0.00022720500000000002
+A15,bookshelf,bookshelf,True,False,9,0,0,,False,not found after a full turn,360.0,1.09,0.59,1.3,0.511,False,False,42.7,16.01,0.0002761425
